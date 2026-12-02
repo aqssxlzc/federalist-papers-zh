@@ -1,0 +1,635 @@
+/* ============================================================================
+   联邦党人文集 — 基础版式
+   白纸、宋体、细线、半色调波点；无阴影、无渐变、无圆角。
+   ============================================================================ */
+
+@import url('https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap');
+
+/* ----------------------------------------------------------------------------
+   1. 变量
+   ---------------------------------------------------------------------------- */
+
+:root {
+  --swiss-accent: #1f3a5f;
+  --swiss-accent-dark: #152a46;
+  --swiss-accent-light: rgba(31, 58, 95, 0.08);
+  --swiss-gold: #a8823f;
+  --swiss-gold-soft: rgba(168, 130, 63, 0.22);
+  --swiss-gold-faint: rgba(168, 130, 63, 0.1);
+
+  --swiss-bg: #fdfcf9;
+  --swiss-bg-alt: #f7f5ef;
+  --swiss-bg-sidebar: #faf8f2;
+
+  --swiss-text: #1a1a1a;
+  --swiss-text-secondary: #555555;
+  --swiss-text-tertiary: #888888;
+
+  --swiss-border: #e6e2d8;
+  --swiss-divider: #efece3;
+
+  --swiss-code-bg: #f7f5ef;
+  --swiss-code-border: #e6e2d8;
+
+  --swiss-font-cn: 'Noto Serif SC', 'Songti SC', 'SimSun', '宋体', STSong, serif;
+  --swiss-font-mono: 'Fira Code', 'SFMono-Regular', Consolas, monospace;
+  --swiss-font-body: 'Noto Serif SC', 'Songti SC', 'SimSun', '宋体', serif;
+
+  --swiss-leading: 1.9;
+}
+
+/* ----------------------------------------------------------------------------
+   2. VitePress 令牌
+   ---------------------------------------------------------------------------- */
+
+:root {
+  --vp-c-brand: var(--swiss-accent);
+  --vp-c-brand-light: var(--swiss-accent);
+  --vp-c-brand-lighter: var(--swiss-accent-dark);
+  --vp-c-brand-dark: var(--swiss-accent-dark);
+  --vp-c-brand-darker: #0d1b2b;
+
+  --vp-c-bg: var(--swiss-bg);
+  --vp-c-bg-alt: var(--swiss-bg-alt);
+  --vp-c-bg-elv: var(--swiss-bg);
+  --vp-c-bg-soft: var(--swiss-bg-alt);
+
+  --vp-c-text: var(--swiss-text);
+  --vp-c-text-1: var(--swiss-text);
+  --vp-c-text-2: var(--swiss-text-secondary);
+  --vp-c-text-3: var(--swiss-text-tertiary);
+
+  --vp-c-divider: var(--swiss-divider);
+  --vp-c-border: var(--swiss-border);
+  --vp-c-gutter: var(--swiss-border);
+
+  --vp-font-family-base: var(--swiss-font-body) !important;
+  --vp-font-family-mono: var(--swiss-font-mono) !important;
+
+  --vp-shadow-1: none;
+  --vp-shadow-2: none;
+  --vp-shadow-3: none;
+
+  --vp-radius-small: 0;
+  --vp-radius-medium: 0;
+  --vp-radius-large: 0;
+
+  --vp-layout-max-width: 95%;
+  --vp-sidebar-width: 300px;
+}
+
+/* ----------------------------------------------------------------------------
+   3. 全局排版
+   ---------------------------------------------------------------------------- */
+
+body {
+  font-family: var(--swiss-font-body);
+  color: var(--swiss-text);
+  background: var(--swiss-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.vp-doc {
+  font-family: var(--swiss-font-body);
+  color: var(--swiss-text);
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6 {
+  font-family: var(--swiss-font-cn);
+  color: var(--swiss-text);
+  line-height: 1.35;
+  margin-top: 2.25em;
+  margin-bottom: 0.5em;
+  letter-spacing: 0;
+}
+
+.vp-doc h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-top: 1.5em;
+  padding-bottom: 0.4em;
+  border-bottom: 1.5px solid var(--swiss-gold);
+  background: radial-gradient(circle, var(--swiss-gold-faint) 1.25px, transparent 1.25px);
+  background-size: 5px 5px;
+}
+
+.vp-doc h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--swiss-border);
+}
+
+.vp-doc h2::before {
+  content: '◆';
+  color: var(--swiss-gold);
+  font-size: 0.55em;
+  margin-right: 0.55em;
+  vertical-align: 0.15em;
+}
+
+.vp-doc h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.vp-doc h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--swiss-text-secondary);
+}
+
+.vp-doc p {
+  margin-bottom: 1.25em;
+  line-height: var(--swiss-leading);
+  font-size: 1.0625rem;
+}
+
+.vp-doc li {
+  line-height: 1.8;
+}
+
+/* 半色调波点：只给加粗、斜体与行内公式 */
+.vp-doc p strong,
+.vp-doc p em,
+.vp-doc li strong,
+.vp-doc li em,
+.vp-doc td strong,
+.vp-doc td em {
+  font-weight: 600;
+  background: radial-gradient(circle, var(--swiss-gold-soft) 1.25px, transparent 1.25px);
+  background-size: 5px 5px;
+  padding: 0.05em 0.15em;
+}
+
+/* ----------------------------------------------------------------------------
+   4. 链接、引用、分割线
+   ---------------------------------------------------------------------------- */
+
+.vp-doc a {
+  color: var(--swiss-accent);
+  text-decoration: none;
+  border-bottom: none;
+  transition: color 0.15s ease;
+}
+
+.vp-doc a:hover {
+  color: var(--swiss-accent-dark);
+}
+
+.vp-doc blockquote {
+  margin: 2em 0;
+  padding: 1em 1.5em;
+  border-left: 2px dotted var(--swiss-gold);
+  background: var(--swiss-bg-alt);
+  color: var(--swiss-text-secondary);
+  font-style: normal;
+}
+
+.vp-doc blockquote p {
+  margin: 0.25em 0;
+}
+
+.vp-doc hr {
+  border: none;
+  height: auto;
+  background: none;
+  text-align: center;
+  margin: 2.5em 0;
+}
+
+.vp-doc hr::before {
+  content: '·  ·  ·';
+  color: var(--swiss-text-tertiary);
+  font-size: 1.3em;
+  letter-spacing: 0.6em;
+}
+
+/* ----------------------------------------------------------------------------
+   5. 列表
+   ---------------------------------------------------------------------------- */
+
+.vp-doc ul,
+.vp-doc ol {
+  margin: 1.25em 0;
+  padding-left: 1.75em;
+}
+
+.vp-doc ul li,
+.vp-doc ol li {
+  margin-bottom: 0.4em;
+}
+
+.vp-doc ul li {
+  list-style: none;
+  position: relative;
+  padding-left: 0.75em;
+}
+
+.vp-doc ul li::before {
+  content: '—';
+  position: absolute;
+  left: -1.25em;
+  color: var(--swiss-gold);
+}
+
+.vp-doc ol li {
+  list-style-type: decimal;
+}
+
+.vp-doc ol li::marker {
+  color: var(--swiss-gold);
+  font-weight: 500;
+}
+
+/* ----------------------------------------------------------------------------
+   6. 表格
+   ---------------------------------------------------------------------------- */
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  margin: 1.5em 0;
+  border-collapse: collapse;
+  border: 1px solid var(--swiss-border);
+  border-radius: 0;
+}
+
+.vp-doc th {
+  background: var(--swiss-bg-alt);
+  font-weight: 600;
+  color: var(--swiss-text);
+  padding: 9px 14px;
+  border-bottom: 2px solid var(--swiss-accent);
+  text-align: left;
+}
+
+.vp-doc td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--swiss-divider);
+  color: var(--swiss-text-secondary);
+  line-height: 1.7;
+}
+
+.vp-doc tr:last-child td {
+  border-bottom: none;
+}
+
+.vp-doc tr:hover td {
+  background: var(--swiss-accent-light);
+}
+
+/* ----------------------------------------------------------------------------
+   7. 代码
+   ---------------------------------------------------------------------------- */
+
+.vp-doc code {
+  font-family: var(--swiss-font-mono);
+  font-size: 0.9em;
+  padding: 0.15em 0.35em;
+  background: var(--swiss-code-bg);
+  border: 1px solid var(--swiss-code-border);
+  border-radius: 2px;
+  color: var(--swiss-text);
+}
+
+.vp-doc :not(pre) > code {
+  color: var(--swiss-accent-dark);
+  background: var(--swiss-accent-light);
+  border-color: var(--swiss-border);
+}
+
+.vp-doc pre {
+  background: var(--swiss-code-bg) !important;
+  border: 1px solid var(--swiss-code-border) !important;
+  border-radius: 0 !important;
+  padding: 1em 1.25em !important;
+  margin: 1.5em 0 !important;
+  box-shadow: none !important;
+  overflow-x: auto;
+}
+
+.vp-doc pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.9em;
+  line-height: 1.6;
+  color: var(--swiss-text);
+}
+
+div[class*='language-'] {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  margin: 4px 0 !important;
+  padding: 0 !important;
+}
+
+/* ----------------------------------------------------------------------------
+   8. 自定义容器
+   ---------------------------------------------------------------------------- */
+
+.custom-block.info {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 2em 0;
+  padding: 0.6em 0.8em;
+  background: none;
+}
+
+.custom-block.info p {
+  margin: 0.35em 0;
+  line-height: 1.8;
+  background: radial-gradient(circle, var(--swiss-gold-soft) 1.25px, transparent 1.25px);
+  background-size: 5px 5px;
+}
+
+.custom-block.detail,
+.custom-block.details {
+  border: none;
+  border-left: 3px solid var(--swiss-accent);
+  border-radius: 0;
+  box-shadow: none;
+  margin: 2em 0;
+  padding: 1.25em 1.5em;
+  background: var(--swiss-accent-light);
+}
+
+.custom-block.detail::before {
+  content: '详情';
+  display: block;
+  margin-bottom: 0.6em;
+  color: var(--swiss-accent);
+  font-family: var(--swiss-font-cn);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.details-summary {
+  font-weight: 600;
+  margin: 0 0 0.5em;
+  color: var(--swiss-text);
+}
+
+.custom-block p {
+  margin: 0.5em 0;
+  line-height: 1.8;
+}
+
+/* ----------------------------------------------------------------------------
+   9. 导航
+   ---------------------------------------------------------------------------- */
+
+.VPNavBar {
+  background-color: var(--swiss-bg) !important;
+  border-bottom: 1px solid var(--swiss-border) !important;
+  backdrop-filter: none !important;
+}
+
+.VPNavBarTitle .title {
+  font-family: var(--swiss-font-cn);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--swiss-text) !important;
+}
+
+.VPNavBarMenuLink {
+  color: var(--swiss-text-secondary) !important;
+  font-family: var(--swiss-font-body);
+  transition: color 0.15s ease;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+  color: var(--swiss-accent) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   10. 侧边栏
+   ---------------------------------------------------------------------------- */
+
+.VPSidebar {
+  background-color: var(--swiss-bg-sidebar) !important;
+  border-right: 1px solid var(--swiss-border) !important;
+}
+
+.VPSidebarItem {
+  font-family: var(--swiss-font-body);
+  transition: color 0.15s ease;
+}
+
+.VPSidebarItem.level-0 {
+  font-weight: 600;
+  color: var(--swiss-text);
+}
+
+.VPSidebarItem.level-1,
+.VPSidebarItem.level-2 {
+  color: var(--swiss-text-secondary);
+}
+
+.VPSidebarItem:hover {
+  color: var(--swiss-accent);
+  background-color: transparent;
+}
+
+.VPSidebarItem.is-active > .item > .link > .text,
+.VPSidebarItem .VPLink.active {
+  color: var(--swiss-accent) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   11. 内容区
+   ---------------------------------------------------------------------------- */
+
+.VPDoc .container {
+  background-color: var(--swiss-bg);
+}
+
+.VPDoc .content {
+  max-width: 760px !important;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ----------------------------------------------------------------------------
+   12. 按钮
+   ---------------------------------------------------------------------------- */
+
+.VPButton {
+  font-family: var(--swiss-font-body);
+  font-weight: 500;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.VPButton.brand {
+  background-color: var(--swiss-accent) !important;
+  border-color: var(--swiss-accent) !important;
+  color: #fff !important;
+}
+
+.VPButton.brand:hover {
+  background-color: var(--swiss-accent-dark) !important;
+  border-color: var(--swiss-accent-dark) !important;
+  transform: none;
+}
+
+.VPButton.alt {
+  background-color: transparent !important;
+  border: 1px solid var(--swiss-border) !important;
+  color: var(--swiss-text) !important;
+}
+
+.VPButton.alt:hover {
+  background-color: var(--swiss-bg-alt) !important;
+  border-color: var(--swiss-gold) !important;
+  transform: none;
+}
+
+/* ----------------------------------------------------------------------------
+   13. 页脚、搜索、图片
+   ---------------------------------------------------------------------------- */
+
+.VPFooter {
+  border-top: 1px solid var(--swiss-border) !important;
+  background: var(--swiss-bg);
+}
+
+.DocSearch-Button {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 1px solid var(--swiss-border) !important;
+  background: var(--swiss-bg) !important;
+}
+
+.vp-doc img {
+  max-height: 50vh;
+  width: auto;
+  display: block;
+  border-radius: 0;
+}
+
+.vp-doc img + em {
+  display: block;
+  text-align: center;
+  color: var(--swiss-text-tertiary);
+  font-size: 0.9em;
+  margin-top: 0.5em;
+  margin-bottom: 1.5em;
+}
+
+/* ----------------------------------------------------------------------------
+   14. 滚动条
+   ---------------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--swiss-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--swiss-border);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--swiss-text-tertiary);
+}
+
+/* ----------------------------------------------------------------------------
+   15. 响应式
+   ---------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .vp-doc h1 {
+    font-size: 1.65rem;
+  }
+
+  .vp-doc h2 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .VPDoc .content {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .vp-doc h1 {
+    font-size: 1.45rem;
+  }
+
+  .vp-doc h2 {
+    font-size: 1.2rem;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   16. 打印
+   ---------------------------------------------------------------------------- */
+
+@media print {
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .VPDoc .content {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .vp-doc p {
+    font-size: 12pt;
+    line-height: 1.7;
+  }
+
+  .vp-doc h1 {
+    font-size: 24pt;
+  }
+
+  .vp-doc h2 {
+    font-size: 18pt;
+  }
+
+  .VPNav,
+  .VPSidebar,
+  .VPFooter,
+  .VPLocalNav,
+  .prev-next,
+  .pager,
+  .DocSearch,
+  .VPDocAside,
+  .edit-info,
+  .edit-link,
+  .header-anchor,
+  .copy-code-button,
+  .lang,
+  .VPNavScreen,
+  nav,
+  header,
+  footer,
+  aside,
+  button[class*='copy'] {
+    display: none !important;
+  }
+
+  @page {
+    margin: 20mm 25mm;
+  }
+}

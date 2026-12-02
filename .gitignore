@@ -28,3 +28,12 @@ __pycache__/
 # Article research files (local only)
 article/refs/
 article/*.html
+
+# VitePress site
+node_modules/
+.vitepress/dist/
+.vitepress/cache/
+
+# Local screenshot / browser scratch
+build/chrome-profile*/
+build/site-shot/

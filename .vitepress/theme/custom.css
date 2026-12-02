@@ -1,0 +1,184 @@
+/* ============================================================================
+   站点级微调：首页、内容宽度、脚注、响应式。
+   基础版式见 swiss-minimal.css。
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. 内容宽度
+   ---------------------------------------------------------------------------- */
+
+.VPDoc:not(.has-sidebar) .container {
+  max-width: 2000px !important;
+}
+
+.VPDoc:not(.has-sidebar) .content {
+  max-width: 1264px !important;
+}
+
+.VPDoc.has-aside .content-container {
+  max-width: 1168px !important;
+}
+
+.VPDoc .container {
+  margin: 0;
+}
+
+/* 首页正文段落保持阅读宽度，hero 与 features 不受影响 */
+.VPHome .vp-doc.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ----------------------------------------------------------------------------
+   2. 首页
+   ---------------------------------------------------------------------------- */
+
+.VPHero .image-src {
+  max-width: 280px;
+  max-height: 400px;
+  object-fit: contain;
+}
+
+.VPHero .name {
+  font-family: var(--swiss-font-cn);
+  letter-spacing: 0.04em;
+}
+
+.VPHero .text {
+  font-family: var(--swiss-font-cn);
+  color: var(--swiss-text-secondary);
+}
+
+.VPHero .tagline {
+  font-family: var(--swiss-font-cn);
+  color: var(--swiss-text-secondary);
+  max-width: 640px;
+}
+
+.VPFeature {
+  border: 1px solid var(--swiss-border) !important;
+  border-radius: 0 !important;
+  background: var(--swiss-bg) !important;
+  transition: border-color 0.15s ease;
+}
+
+.VPFeature:hover {
+  border-color: var(--swiss-gold) !important;
+}
+
+.VPFeature .title {
+  font-family: var(--swiss-font-cn);
+  font-weight: 600;
+}
+
+.VPFeature .details {
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: var(--swiss-text-secondary);
+}
+
+/* ----------------------------------------------------------------------------
+   3. 阅读页
+   ---------------------------------------------------------------------------- */
+
+.vp-doc h1 {
+  font-size: 1.9rem;
+  margin-top: 0.5em;
+}
+
+.vp-doc h2 {
+  font-size: 1.45rem;
+}
+
+/* 篇首英文题与发表信息 */
+.vp-doc > p > em:first-child {
+  color: var(--swiss-text-tertiary);
+}
+
+.pager-link {
+  border-radius: 0 !important;
+}
+
+.pager-link:hover {
+  border-color: var(--swiss-gold) !important;
+}
+
+/* 85 篇长侧栏：组与条目收紧 */
+.VPSidebarItem.level-1 .items {
+  padding-left: 0.5rem;
+}
+
+.VPSidebarItem.level-2 .text {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* ----------------------------------------------------------------------------
+   4. 脚注
+   ---------------------------------------------------------------------------- */
+
+.footnotes {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: var(--swiss-text-secondary);
+}
+
+.footnotes-sep {
+  display: none;
+}
+
+.footnotes-list {
+  padding-left: 1.1rem;
+}
+
+.footnote-item {
+  margin-bottom: 0.4rem;
+}
+
+.footnote-item p {
+  margin: 0.2em 0;
+  line-height: 1.75;
+}
+
+.footnote-ref a,
+.footnote-backref {
+  color: var(--swiss-accent);
+  text-decoration: none;
+}
+
+.footnote-ref a:hover,
+.footnote-backref:hover {
+  color: var(--swiss-accent-dark);
+}
+
+/* ----------------------------------------------------------------------------
+   5. 打印
+   ---------------------------------------------------------------------------- */
+
+@media print {
+  .VPDoc .content {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   6. 窄屏
+   ---------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .VPDoc .content {
+    padding: 1.5rem 1rem;
+  }
+
+  /* 封面字太小、还会压住标题，直接隐藏 */
+  .VPHero .image {
+    display: none;
+  }
+
+  .VPHero {
+    padding-top: 1.5rem;
+  }
+}
