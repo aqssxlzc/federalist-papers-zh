@@ -42,6 +42,22 @@ const paperSidebar = volumes.map((v) => ({
     }))
 }))
 
+// Cloudflare Web Analytics 站点令牌。留空则不注入统计脚本。
+const CF_BEACON_TOKEN = 'e417fdb085e04e60b6a26fd43385a74c'
+
+const analyticsHead = CF_BEACON_TOKEN
+  ? [
+      [
+        'script',
+        {
+          type: 'module',
+          src: 'https://static.cloudflareinsights.com/beacon.min.js',
+          'data-cf-beacon': JSON.stringify({ token: CF_BEACON_TOKEN })
+        }
+      ]
+    ]
+  : []
+
 const readerSidebar = [
   {
     text: '导读',
@@ -85,7 +101,8 @@ export default defineConfig({
     ['link', { rel: 'preconnect', href: 'https://fonts.loli.net', crossorigin: '' }],
     ['meta', { name: 'theme-color', content: '#1f3a5f' }],
     ['meta', { name: 'google-site-verification', content: 'Eqbsnrgg9su66YmZ6aWGryqFTiU7GO28CKgUsqljubU' }],
-    ['link', { rel: 'alternate', type: 'application/rss+xml', title: '联邦党人文集', href: '/federalist-papers-zh/feed.xml' }]
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: '联邦党人文集', href: '/federalist-papers-zh/feed.xml' }],
+    ...analyticsHead
   ],
 
   transformHead,
