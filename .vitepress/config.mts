@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import footnote from 'markdown-it-footnote'
 import { tocLinks } from './toc-links'
+import { citationBlock } from './citation'
+import { transformHead, buildEnd } from './seo'
 
 interface Paper {
   no: number
@@ -78,12 +80,21 @@ export default defineConfig({
 
   appearance: false,
 
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/federalist-papers-zh/favicon.svg' }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/federalist-papers-zh/favicon.svg' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.loli.net', crossorigin: '' }],
+    ['meta', { name: 'theme-color', content: '#1f3a5f' }],
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: '联邦党人文集', href: '/federalist-papers-zh/feed.xml' }]
+  ],
+
+  transformHead,
+  buildEnd,
 
   markdown: {
     config: (md) => {
       md.use(footnote)
       md.use(tocLinks)
+      md.use(citationBlock)
     }
   },
 

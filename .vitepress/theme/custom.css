@@ -154,7 +154,39 @@
 }
 
 /* ----------------------------------------------------------------------------
-   5. 打印
+   5. 引用信息
+   ---------------------------------------------------------------------------- */
+
+.citation-block {
+  margin-top: 2.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--swiss-border);
+  color: var(--swiss-text-tertiary);
+}
+
+.citation-block p {
+  margin: 0.25em 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.citation-block strong {
+  font-weight: 600;
+  color: var(--swiss-text-secondary);
+  background: none;
+}
+
+.citation-block a {
+  color: var(--swiss-text-tertiary);
+  word-break: break-all;
+}
+
+.citation-block a:hover {
+  color: var(--swiss-accent);
+}
+
+/* ----------------------------------------------------------------------------
+   6. 打印
    ---------------------------------------------------------------------------- */
 
 @media print {
