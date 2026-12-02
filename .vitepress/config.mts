@@ -84,6 +84,7 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/federalist-papers-zh/favicon.svg' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.loli.net', crossorigin: '' }],
     ['meta', { name: 'theme-color', content: '#1f3a5f' }],
+    ['meta', { name: 'google-site-verification', content: 'Eqbsnrgg9su66YmZ6aWGryqFTiU7GO28CKgUsqljubU' }],
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: '联邦党人文集', href: '/federalist-papers-zh/feed.xml' }]
   ],
 
