@@ -2,6 +2,12 @@
 
 The Federalist Papers, translated into Chinese, with a background introduction and an author-analysis note for every essay.
 
+## 在线阅读
+
+<https://aqssxlzc.github.io/federalist-papers-zh/>
+
+站点由 VitePress 构建：按论证结构分为十卷的侧边栏、全文搜索、篇目表直达各篇、页内脚注跳转。
+
 ## 项目状态
 
 已完成八十五篇全译。
@@ -48,6 +54,16 @@ bash build.sh                        # 合并、生成 EPUB、HTML 与 DOCX
 - `dist/联邦党人文集.docx`
 
 电子书文件可在本仓库的 **Releases** 页面下载，不纳入 Git 历史。
+
+在线阅读站（VitePress）另需 Node.js：
+
+```bash
+npm install
+npm run docs:dev     # 本地预览
+npm run docs:build   # 输出到 .vitepress/dist
+```
+
+站点直接读取 `zh/` 与 `notes/` 的 Markdown，不另存译文副本；推送到 `master` 后由 GitHub Actions 发布到 GitHub Pages。
 
 ## 质检
 
